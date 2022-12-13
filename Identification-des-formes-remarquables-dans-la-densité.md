@@ -32,7 +32,7 @@ Techniquement : -l'outil est sensible à deux variables : la qualité de la mesu
 -Le filtre hp sépare le signal du bruit, en accordant +/- d'importance au "lissage" avec un paramètre lambda. Il fait l'équilibre entre l'information que contient le bruit et l'information que contient la tendance. s'il est trop élevé,on compte comme "bruit" des variations de la tendance : on rate alors des catégories et on détecte des pics sans intérêt. S'il est trop faible, on risque de trouver des catégories de coureurs là où il n'y a qu'un pic, qui pourrait appartenir à une catégorie plus grande. une valeur de 1e-2 semble un bon compromis.
 
 
-#NB : 
+# NB : 
 ##1)
 La méthodologie de séparation des catégories de coureurs n'A PAS DE FONDEMENT STATISTIQUE. Elle vise simplement à reproduire le jugé de l'oeil humain qui identifie les "bosses". on aurait pu faire le choix d'un modèle statistique qui serait une somme de n gaussiennes par exemple, mais la méthodologie retenue a permis de recycler les calculs d'optimisation.
 ##2)L'approximation par des polynômes pose deux problèmes : ils ont tendance à osciller plus que "nécessaire" lors de fortes variations ; de plus, il arrive que scipy rate tout simplement un minimum local. Dans ce cas, on ne comptera qu'une seule catégorie là où il y en a deux. Le code est donc soumis aux imprécisions du calcul scientifique (interpolation et minimisation) Il arrive qu'une partie des coureurs ne rentre dans aucune catégorie (pas de bosse), notamment lorsqu'il y a des queues convexes dans les distributions.
