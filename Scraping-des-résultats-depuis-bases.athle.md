@@ -1,8 +1,8 @@
 ## Objectifs
 
 Créer un pipeline pour récupérer les données d'une compétition d'athlétisme (course sur route, trail, cross, ...)
-retourner ces données sous la forme d'une table relationnelle
-par la suite, exploiter cette table pour créer des statistiques et visualisations sur les compétitions
+retourner ces données sous la forme d'une table. Par la suite, exploiter cette table pour créer des statistiques et visualisations sur les compétitions
+
 Format d'une URL de bases.athle :
 
 + ? avant la requête
