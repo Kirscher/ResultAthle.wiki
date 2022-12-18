@@ -9,7 +9,7 @@ retourner ces données sous la forme d'une table. Par la suite, exploiter cette 
 + & pour ajouter des paramètres à la recherche
 + bases.athle.fr/asp.net/liste.aspx?frmbase=resultats&frmmode=1&frmespace=0&frmcompetition=274211
 
-# Liste des paramètres pour une recherche par athlète
+## Liste des paramètres pour une recherche par athlète
 
 - frmsaison
 - frmclub
