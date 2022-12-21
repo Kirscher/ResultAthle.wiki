@@ -20,3 +20,23 @@ retourner ces données sous la forme d'une table. Par la suite, exploiter cette 
 - frmdepartement
 - frmligue
 - frmcomprch
+
+# Utilisation de la fonction de scraping
+
+
+Pour récupérer le fichier `.csv` contenant la liste des résultats d'une compétition running du site de résultats bases.athle, on peut utiliser le notebook __scraping.ipynb__ ou simplement la commande suivante :
+
+```sh
+$ python scraping.py "url" nb_pages
+```
+
+avec `url` l'url de bases.athle de la compétition à scraper et `nb_pages` le nombre de pages de résultats que l'on souhaite scrapper.
+
+Exemple : 
+![image](https://user-images.githubusercontent.com/85068746/208872719-895ea70c-ce86-4590-becc-1573a03d0eff.png)
+
+La sortie de la ligne de commande affiche : 
++ le __dictionnaire__ contenant les informations sur la compétition
++ les __10 premières lignes__ de résultats
+
+Le fichier `.csv` correspondant est ensuite enregistré dans le dossier courant sous le nom `output.csv`
