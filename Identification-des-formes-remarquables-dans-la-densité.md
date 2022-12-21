@@ -53,6 +53,7 @@ L'approximation par des polynômes pose deux problèmes : ils ont tendance à os
 
 ## 3)
 La méthode de détermination de densité par la kernel density estimation n'est pas plus avantageuse que la méthode d'interpolation (à ce stade du projet) puisqu'elle a les mêmes limites (la sensibilité du paramètre batch pour l'histogramme, et bandwidth pour la kde). Je pensais pouvoir utiliser des paramètres qui trouveraient la bandwidth optimale automatiquement, mais ces paramètres (“scott”, “silverman”)ne marchent pas encore correctement, il n'y a donc pas d'avantage de ce côté-ci (illustré dernier bloc de GraphAlgostatCourse).
+
 Le fait d'utiliser une interpolation permet en plus d'obtenir les extrema de la tendance ou du bruit de façon rapide puisqu'ils sont polynomiaux.
 Je pourrais choisir d'interpoler la densité trouvée pour trouver ces extrema mais ce serait accepter de dégrader l'information trouvée par la kde (perdre donc l'avantage qu'elle procure par rapport à l'histogramme simple).
 
