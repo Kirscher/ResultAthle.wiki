@@ -2,12 +2,16 @@
 Le code est divisé en deux : algoStatCourse.ipynb et GraphAlgoStatCourse.ipynb Le premier est à utiliser comme bibliothèque dans le code de data-visualisation.
 
 # Objectifs
-Cette partie du projet permet d'entrer plus en profondeur lors de l'analyse des données. Elle permet d'accomplir l'objectif du projet, qui est de proposer des possibilités de data-visualisation qui sortent des outils déjà existants dans les bibliothèques usuelles. L'objectif est d'analyser la distribution des temps d'arrivée des coureurs sur les courses (scarppées par scraping.ipynb)
+Cette partie du projet permet d'entrer plus en profondeur lors de l'analyse des données. Elle permet d'accomplir l'objectif du projet, qui est de proposer des possibilités de traitement de données nouvelles et permettre à la partie "data-visualisation" d'avoir plus de matière pour travailler. L'objectif est d'analyser la distribution des temps d'arrivée des coureurs sur les courses (scarppées par scraping.ipynb)
 
 # Motivations
 Il y a deux fonctionnalités essentielles : l'identification des "pics de performance", et l'identification des catégories de coureurs. Les catégories de coureurs sont données par la forme globale de la distribution. On fait le postulat que n "bosses" dans la distribution des temps d'arrivée correspondent à n catégorries de coureurs. Il arrive aussi de voir distinctement des 'pics' de temps d'arrivée, c'est à dire des amas de coureurs autour de temps bien précis. En remarquant que ces pics arrivent souvent sur des temps "ronds" (finir le marathon en 4h...), on considère que ces amas de coureurs correspondent à des personnes qui se sont fixés un même objectif de performance.
 
 Il y a deux fonctionnalités dans la bibliothèque : repérer les pics de performance, et les catégories de coureurs. Dans les deux cas, la méthodologie est semblable : il faut trouver des maxima et minima locaux dans les distributions.
+
+# Méthodologie
+J'ai préféré me concentrer sur l'étude de fonctions plutôt que sur du machine learning et du clustering. J'ai néanmoins implémenté une fonction skdensiteLissee qui permet d'obtenir une densité grâce à la librairie sklearn. J'en fais l'illustration dans le bloc 8 de GraphAlgoStatCourse.
+La denstié que nous utiliserons est celle donnée par une interpolation des valeurs données par un histogramme (fonctions dens pour l'histogramme  puis lissage pour l'interpolation -polynomiale par morceaux-).
 
 # Etapes
 
@@ -29,7 +33,7 @@ Le fichier algoStatCourse.ipynb contient les fonctions pour retourner les valeur
 
 Techniquement : -l'outil est sensible à deux variables : la qualité de la mesure de la densité, et le paramètre de filtrage (hp-filter). La densité est estimée à l'aide d'un histogramme, dont le nombre de batchs importe. Un nombre trop faible ne transcrira pas les variations intéressantes et un nombre trop élevé donnera des variations dues au hasard. La fonction idealBins sert à calculer un bon compromis en fonction du nombre de coureurs.
 
-/!\ J'ai fait le choix de ne pas utiliser de modèle statistique avec un kernel density estimator, mais plutôt d'essayer de comprendre comment on construit la densité.
+/!\ J'ai fait une fonction permettant d'obtenir une densité grâce à KernelDensity, mais la méthodologie de l'interpolation ne s'applique pas dessus (elle n'est pas polynomiale)
 /!\ la méthode de séparation des catégories n'utilise pas de clustering non supervisé. Comme j'avais déjà identifié un outil de séparation bruit/tendance, j'ai préféré le recycler pour trouver les catégories dans la tendance de la densité. => la version suivante du projet devra comporter un algorithme de clustering, c'est l'étape naturelle suivante
 
 -Le filtre hp sépare le signal du bruit, en accordant +/- d'importance au "lissage" avec un paramètre lambda. Il fait l'équilibre entre l'information que contient le bruit et l'information que contient la tendance. s'il est trop élevé,on compte comme "bruit" des variations de la tendance : on rate alors des catégories et on détecte des pics sans intérêt. S'il est trop faible, on risque de trouver des catégories de coureurs là où il n'y a qu'un pic, qui pourrait appartenir à une catégorie plus grande. une valeur de 1e-2 semble un bon compromis.
@@ -39,5 +43,6 @@ Techniquement : -l'outil est sensible à deux variables : la qualité de la mesu
 ##1)
 La méthodologie de séparation des catégories de coureurs n'A PAS DE FONDEMENT STATISTIQUE. Elle vise simplement à reproduire le jugé de l'oeil humain qui identifie les "bosses". on aurait pu faire le choix d'un modèle statistique qui serait une somme de n gaussiennes par exemple, mais la méthodologie retenue a permis de recycler les calculs d'optimisation.
 ##2)L'approximation par des polynômes pose deux problèmes : ils ont tendance à osciller plus que "nécessaire" lors de fortes variations ; de plus, il arrive que scipy rate tout simplement un minimum local. Dans ce cas, on ne comptera qu'une seule catégorie là où il y en a deux. Le code est donc soumis aux imprécisions du calcul scientifique (interpolation et minimisation) Il arrive qu'une partie des coureurs ne rentre dans aucune catégorie (pas de bosse), notamment lorsqu'il y a des queues convexes dans les distributions.
+##3) La méthode de détermination de densité par la kernel density estimation n'est pas plus avantageuse que la méthode d'interpolation puisqu'elle a les mêmes limites (la sensibilité du paramètre batch pour l'histogramme, et bandwidth pour la kde). Aucune méthode pour trouver le bon nombre de batch ou la bonne bande passante n'a été trouvée. 
 
 
