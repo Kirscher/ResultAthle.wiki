@@ -42,12 +42,13 @@ Techniquement : -l'outil est sensible à deux variables : la qualité de la mesu
 # NB
 
 ## 1)
-
 La méthodologie de séparation des catégories de coureurs n'A PAS DE FONDEMENT STATISTIQUE. Elle vise simplement à reproduire le jugé de l'oeil humain qui identifie les "bosses". on aurait pu faire le choix d'un modèle statistique qui serait une somme de n gaussiennes par exemple, mais la méthodologie retenue a permis de recycler les calculs d'optimisation.
 
-## 2)L'approximation par des polynômes pose deux problèmes : ils ont tendance à osciller plus que "nécessaire" lors de fortes variations ; de plus, il arrive que scipy rate tout simplement un minimum local. Dans ce cas, on ne comptera qu'une seule catégorie là où il y en a deux. Le code est donc soumis aux imprécisions du calcul scientifique (interpolation et minimisation) Il arrive qu'une partie des coureurs ne rentre dans aucune catégorie (pas de bosse), notamment lorsqu'il y a des queues convexes dans les distributions.
+## 2)
+L'approximation par des polynômes pose deux problèmes : ils ont tendance à osciller plus que "nécessaire" lors de fortes variations ; de plus, il arrive que scipy rate tout simplement un minimum local. Dans ce cas, on ne comptera qu'une seule catégorie là où il y en a deux. Le code est donc soumis aux imprécisions du calcul scientifique (interpolation et minimisation) Il arrive qu'une partie des coureurs ne rentre dans aucune catégorie (pas de bosse), notamment lorsqu'il y a des queues convexes dans les distributions.
 
-## 3) La méthode de détermination de densité par la kernel density estimation n'est pas plus avantageuse que la méthode d'interpolation (à ce stade du projet) puisqu'elle a les mêmes limites (la sensibilité du paramètre batch pour l'histogramme, et bandwidth pour la kde). Je pensais pouvoir utiliser des paramètres qui trouveraient la bandwidth optimale automatiquement, mais ces paramètres (“scott”, “silverman”)ne marchent pas encore correctement, il n'y a donc pas d'avantage de ce côté-ci.
+## 3)
+La méthode de détermination de densité par la kernel density estimation n'est pas plus avantageuse que la méthode d'interpolation (à ce stade du projet) puisqu'elle a les mêmes limites (la sensibilité du paramètre batch pour l'histogramme, et bandwidth pour la kde). Je pensais pouvoir utiliser des paramètres qui trouveraient la bandwidth optimale automatiquement, mais ces paramètres (“scott”, “silverman”)ne marchent pas encore correctement, il n'y a donc pas d'avantage de ce côté-ci.
 Le fait d'utiliser une interpolation permet en plus d'obtenir les extrema de la tendance ou du bruit de façon rapide puisqu'ils sont polynomiaux.
 Je pourrais choisir d'interpoler la densité trouvée pour trouver ces extrema mais ce serait accepter de dégrader l'information trouvée par la kde (perdre donc l'avantage qu'elle procure par rapport à l'histogramme simple).
 
