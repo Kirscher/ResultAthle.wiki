@@ -24,7 +24,7 @@ trier les valeurs par ordre d'importance, pour ne tracer que les meilleures. (le
 
 Le tri est important. En effet, on peut détecter des catégories de moins de 0.1% des coureurs ou des pics dont on attribuerait la présence au hasard (les moins hauts). On choisira alors de ne garder que les n premiers lors des tracés.
 
-# Code : 
+# Code 
 Le fichier algoStatCourse.ipynb contient les fonctions pour retourner les valeurs recherchées (limites des catégories, position des pics de performance) Le fichier algoStatCourse.ipynb contient des précisions sur la construction des fonctions, la méthodologie, avec du code illustré par des graphes.
 
 Techniquement : -l'outil est sensible à deux variables : la qualité de la mesure de la densité, et le paramètre de filtrage (hp-filter). La densité est estimée à l'aide d'un histogramme, dont le nombre de batchs importe. Un nombre trop faible ne transcrira pas les variations intéressantes et un nombre trop élevé donnera des variations dues au hasard. La fonction idealBins sert à calculer un bon compromis en fonction du nombre de coureurs.
