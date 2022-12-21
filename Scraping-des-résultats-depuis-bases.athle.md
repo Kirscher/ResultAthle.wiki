@@ -40,3 +40,7 @@ La sortie de la ligne de commande affiche :
 + les __10 premières lignes__ de résultats
 
 Le fichier `.csv` correspondant est ensuite enregistré dans le dossier courant sous le nom `output.csv`
+
+## Informations sur le dataframe
+![image](https://user-images.githubusercontent.com/85068746/208876404-7cc11a8a-b67f-4556-9390-15433d62633f.png)
+
