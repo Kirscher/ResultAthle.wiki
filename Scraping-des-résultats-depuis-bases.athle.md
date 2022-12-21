@@ -36,7 +36,7 @@ Exemple :
 ![image](https://user-images.githubusercontent.com/85068746/208872719-895ea70c-ce86-4590-becc-1573a03d0eff.png)
 
 La sortie de la ligne de commande affiche : 
-+ le __dictionnaire__ contenant les informations sur la compétition
++ le __dictionnaire__ contenant les informations sur la compétition (*nom*, *lieu*, *date*, *département*, *label*)
 + les __10 premières lignes__ de résultats
 
 Le fichier `.csv` correspondant est ensuite enregistré dans le dossier courant sous le nom `output.csv`
